@@ -1,0 +1,41 @@
+/* PURPOSE: Fit the Wonderworks introduction, screenshots and family links to the publisher page. */
+.wonderworks {
+  max-width: 58rem;
+  margin-inline: auto;
+}
+.game-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  align-items: center;
+  gap: clamp(1.25rem, 4vw, 3rem);
+  padding-block: clamp(1.75rem, 5vw, 3.5rem);
+  border-bottom: 1px solid #ccd9e5;
+}
+.game-summary h1, .wonderworks h2 { font-family: Georgia, serif; }
+.game-summary h1 { font-size: clamp(2.25rem, 4.6vw, 3.6rem); }
+.game-summary p:last-child { max-width: 34ch; margin-bottom: 0; font-size: 1.1rem; }
+.platform { margin: 0 0 .7rem; color: #38556f; font-weight: 600; }
+.wonderworks img { display: block; width: 100%; max-width: 100%; height: auto; border-radius: .6rem; }
+.village-story { padding-block: 2rem; }
+.wonderworks h2 { margin-top: 0; }
+.wonderworks section > p, .family-info p { max-width: 62ch; }
+.game-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+.game-gallery figure { margin: 0; }
+.game-gallery figcaption { margin-top: .4rem; color: #38556f; }
+.family-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  border-top: 1px solid #ccd9e5;
+  padding-block: 2rem;
+}
+.family-links { display: grid; }
+.family-links a { padding-block: .4rem; }
+@media (max-width: 40rem) {
+  .game-intro { grid-template-columns: minmax(0, 1fr); }
+  .game-summary p:last-child { max-width: 52ch; }
+  .wonderworks .village-illustration { max-width: 32rem; }
+  .game-gallery { grid-template-columns: minmax(0, 1fr); }
+}
