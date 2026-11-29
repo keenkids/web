@@ -1,6 +1,6 @@
 # Keen Kids website
 
-Keen Kids, LLC’s public website provides [app support](https://www.keen.kids/support/) and the [privacy policy](https://www.keen.kids/privacy-policy/).
+Keen Kids, LLC’s public website introduces [Wonderworks: North Pole](https://www.keen.kids/wonderworks/) and provides [app support](https://www.keen.kids/support/) and the [privacy policy](https://www.keen.kids/privacy-policy/).
 
 ## Preview and publish
 
