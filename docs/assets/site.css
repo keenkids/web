@@ -7,6 +7,7 @@
   line-height: 1.6;
 }
 * { box-sizing: border-box; }
+img { max-width: 100%; height: auto; }
 body { margin: 0; }
 a { color: #0758a3; text-underline-offset: .2em; }
 a:hover { text-decoration-thickness: .13em; }
@@ -16,7 +17,7 @@ header, footer, nav, .brand { display: flex; align-items: center; }
 header, footer { justify-content: space-between; gap: 1rem; }
 header { padding-block: 1.4rem; border-bottom: 1px solid #ccd9e5; }
 .brand { gap: .65rem; color: inherit; text-decoration: none; font-size: 1.35rem; font-weight: 700; letter-spacing: -.035em; }
-nav { gap: clamp(.8rem, 3vw, 2.25rem); }
+nav { flex-wrap: wrap; gap: clamp(.8rem, 3vw, 2.25rem); }
 nav a { padding-block: .6rem; color: inherit; font-size: .95rem; font-weight: 550; text-decoration: none; }
 nav a:hover, nav a[aria-current] { text-decoration: underline; }
 h1, h2 { line-height: 1.1; text-wrap: balance; letter-spacing: -.035em; }
@@ -35,43 +36,24 @@ footer { flex-wrap: wrap; border-top: 1px solid #ccd9e5; padding-block: 1.4rem; 
   header { flex-wrap: wrap; row-gap: .3rem; padding-block: .9rem; }
 }
 .fold { width: 1.4rem; height: 1.4rem; background: #177f8e; clip-path: polygon(0 85%, 50% 20%, 100% 0, 66% 70%); }
-/* The publisher header and app listing share Keen's blue and folded-paper mark. */
-.intro { padding-block: clamp(2.25rem, 5vw, 4.5rem) 1.2rem; }
-.intro .lead { max-width: 43rem; margin: .8rem 0; }
-.lineup { padding-bottom: 3rem; }
-.featured-game { overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); background: #112d43; color: #fff9e9; border-radius: 1rem; }
-.game-cover { width: 100%; height: 100%; min-height: 16rem; object-fit: cover; }
-.featured-copy { align-self: center; padding: clamp(1.6rem, 3vw, 3rem); }
-.featured-copy h2, .hero-copy h1, .village-story h2, .family-info h2 { font-family: Georgia, serif; font-weight: 600; }
-.featured-copy h2 { font-size: clamp(2rem, 3.7vw, 3.4rem); margin: 0; }
-.featured-copy p { max-width: 36ch; }
-.game-link { display: inline-block; padding: .6rem 1rem; border-radius: .4rem; background: #ffebbd; color: #142e40; font-weight: 650; text-decoration: none; }
-.game-link:hover { background: white; }
-.browser-app { display: flex; align-items: flex-start; gap: 1.2rem; margin-top: 2rem; }
-.browser-app img { width: 3.6rem; height: 3.6rem; border-radius: 22%; }
-.browser-app h2 { margin: 0; }
-.browser-app p { max-width: 55ch; margin: .4rem 0; }
+.intro { position: relative; isolation: isolate; overflow: hidden; border-radius: 1.4rem; margin-block: 1.7rem; padding: clamp(2rem, 5vw, 4rem); color: white; background: #104d8c; }
+.intro::after { content: ""; position: absolute; z-index: -1; inset: 0 0 0 60%; background: #84e6e8; clip-path: polygon(8% 70%, 50% 33%, 95% 12%, 67% 58%); }
+.intro .lead { color: #e7f4ff; max-width: min(36rem, 64%); }
+.intro a { color: white; }
+.intro .button { background: white; color: #104573; }
+.intro .button:hover { background: #d7f6fa; }
+.intro a:focus-visible { outline-color: #8df2f4; }
+.lineup { display: grid; grid-template-columns: 1.35fr 1fr; gap: 3rem; padding-block: 1.7rem 3.2rem; }
+.lineup h2 { margin: 0 0 .6rem; }
+.lineup p { margin: 0 0 .7rem; max-width: 39ch; }
+.browser-app { display: flex; gap: 1.2rem; }
+.browser-app img { flex: none; width: 3.6rem; height: 3.6rem; border-radius: 22%; }
+.games { border-left: 1px solid #ccd9e5; padding-left: 2rem; }
 h3 { font-size: 1.2rem; line-height: 1.35; margin: 1.5rem 0 .5rem; }
-
-.game-hero { position: relative; isolation: isolate; overflow: hidden; margin-top: 1.6rem; padding: clamp(1.6rem, 5vw, 4rem); min-height: clamp(24rem, 43vw, 32rem); border-radius: 1rem; color: #fff9ec; background: #0d233e; }
-.painted-village { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center bottom; }
-.game-hero::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, rgba(9,27,47,.94), rgba(9,27,47,.73) 34%, transparent 74%); }
-.platform { color: #ffe4ac; font-weight: 600; margin: 0 0 1rem; }
-.hero-copy h1 { font-size: clamp(2.6rem, 6.6vw, 5.8rem); line-height: 1.02; }
-.hero-copy > p:last-child { max-width: 32ch; font-size: clamp(1.05rem, 2vw, 1.25rem); }
-.village-story { padding-block: clamp(2rem, 4vw, 3.5rem); }
-.village-story h2, .family-info h2 { margin-top: 0; font-size: clamp(1.8rem, 4vw, 2.7rem); }
-.village-story > p, .family-info p { max-width: 62ch; }
-.game-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.3rem; margin-top: 1.6rem; }
-.game-gallery figure { margin: 0; }
-.game-gallery img { display: block; width: 100%; height: auto; border-radius: .5rem; }
-.game-gallery figcaption { margin-top: .45rem; color: #38556f; }
-.family-info { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem 2.5rem; border-top: 1px solid #ccd9e5; padding-block: 2rem; }
-.family-links { display: grid; }
-.family-links a { padding-block: .45rem; }
 @media (max-width: 680px) {
-  .featured-game, .game-gallery { grid-template-columns: 1fr; }
-  .game-cover { min-height: 0; height: auto; }
-  .game-hero { padding-bottom: 11rem; }
-  .game-hero::before { background: linear-gradient(180deg, #0d233e 5%, rgba(13,35,62,.94) 36%, rgba(13,35,62,.82) 56%, transparent 81%); }
+  .intro { margin-block: 1.1rem; padding: 1.65rem; }
+  .intro::after { inset: 0 0 auto auto; width: 30%; height: 5rem; }
+  .intro .lead { max-width: 100%; }
+  .lineup { grid-template-columns: 1fr; gap: 1.6rem; }
+  .games { border-left: 0; padding: 1.5rem 0 0; border-top: 1px solid #ccd9e5; }
 }
